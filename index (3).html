@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER • Travel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --accent: #c0a0ff;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            line-height: 1.05;
+        }
+
+        /* Futuristic premium aesthetic */
+        .section-header {
+            font-size: 3.25rem;
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .premium-text {
+            font-weight: 500;
+            letter-spacing: -0.015em;
+        }
+
+        /* NO ICONS RULE — all buttons are pure text */
+        .btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1.0, 0.32, 1);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(145deg, #c0a0ff, #8b6eff);
+            color: white;
+            box-shadow: 0 10px 30px -15px rgb(192 160 255 / 0.5);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -15px rgb(192 160 255 / 0.6);
+        }
+        
+        .btn-ghost {
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-ghost:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        /* Liquid Metal / Shimmer Button */
+        .btn-liquid {
+            background: linear-gradient(145deg, #1a1a1f, #2a2a30);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-liquid::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -100%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255,255,255,0.35),
+                transparent
+            );
+            transition: 0.7s;
+            transform: skewX(25deg);
+        }
+        
+        .btn-liquid:hover::before {
+            left: 250%;
+        }
+        
+        .btn-liquid:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        /* Shiny / Chrome button */
+        .btn-shiny {
+            background: linear-gradient(145deg, #f8f8f8, #e2e2e2);
+            color: #111111;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.15),
+                        inset 0 1px 0 rgba(255,255,255,0.9),
+                        inset 0 -1px 0 rgba(0,0,0,0.1);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .btn-shiny:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.15), 
+                        0 10px 10px -5px rgb(0 0 0 / 0.1);
+        }
+
+        /* Aurora / Galaxy Backgrounds */
+        .aurora-bg {
+            background: radial-gradient(circle at 20% 30%, #2a1f4a 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, #1a2f4a 0%, transparent 60%),
+                        radial-gradient(circle at 50% 50%, #0f0c1f 0%, #0a0814 100%);
+        }
+
+        .hero-bg {
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(192, 160, 255, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(120, 180, 255, 0.1) 0%, transparent 55%),
+                linear-gradient(#0a0814, #0f0c1f);
+        }
+
+        .grain {
+            background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27300%27 height=%27300%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.75%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27300%27 height=%27300%27 filter=%27url(%23n)%27 opacity=%270.08%27/%3E%3C/svg%27');
+            background-size: 300px 300px;
+            pointer-events: none;
+        }
+
+        /* Liquid Metal / Vortex */
+        .liquid-metal {
+            background: linear-gradient(145deg, #1f2129, #15161c);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1),
+                        0 0 40px rgba(0,0,0,0.6);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .liquid-metal::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                120deg,
+                transparent 25%,
+                rgba(255,255,255,0.18) 35%,
+                transparent 50%
+            );
+            background-size: 200% 200%;
+            animation: liquid-sheen 6s ease infinite;
+        }
+
+        @keyframes liquid-sheen {
+            0%, 100% { background-position: 200% 200%; }
+            50% { background-position: 0% 0%; }
+        }
+
+        /* Aurora Waves */
+        .aurora-wave {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.65;
+            animation: aurora-move 25s ease infinite;
+        }
+
+        .aurora-1 {
+            background: linear-gradient(90deg, #7b68ee, #c0a0ff);
+            width: 800px;
+            height: 800px;
+            top: -20%;
+            left: -15%;
+            animation-delay: 0s;
+        }
+        
+        .aurora-2 {
+            background: linear-gradient(90deg, #4cc9f0, #7b68ee);
+            width: 650px;
+            height: 650px;
+            top: 30%;
+            right: -20%;
+            animation-delay: 8s;
+        }
+        
+        .aurora-3 {
+            background: linear-gradient(90deg, #c0a0ff, #5ce1e6);
+            width: 550px;
+            height: 550px;
+            bottom: -10%;
+            left: 30%;
+            animation-delay: 15s;
+        }
+
+        @keyframes aurora-move {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(35px, 55px) rotate(8deg); }
+            50% { transform: translate(-25px, 35px) rotate(-4deg); }
+            75% { transform: translate(45px, -30px) rotate(3deg); }
+        }
+
+        /* Galaxy / Star field */
+        .galaxy-stars {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(white 1px, transparent 1px),
+                radial-gradient(white 1px, transparent 1px);
+            background-size: 4px 4px, 80px 80px;
+            background-position: 0 0, 40px 30px;
+            opacity: 0.35;
+            animation: galaxy-twinkle 4s ease infinite;
+        }
+
+        @keyframes galaxy-twinkle {
+            0%, 100% { opacity: 0.35; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 1.25rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+
+        .dest-card {
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), 
+                        box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            break-inside: avoid;
+        }
+        
+        .dest-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        /* Futuristic navbar */
+        .futuristic-nav {
+            background: rgba(15, 12, 31, 0.65);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.2s ease;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background: linear-gradient(to right, #c0a0ff, #7b68ee);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        /* Animated tabs / navbar style */
+        .nav-tab {
+            transition: all .3s cubic-bezier(0.23, 1.0, 0.32, 1);
+        }
+        
+        .nav-tab.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 9999px;
+        }
+
+        /* Scroll portrait wall / masonry scroll */
+        .scroll-reveal {
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .destination-overlay {
+            background: linear-gradient(to top, rgba(15,12,31,0.85) 10%, transparent);
+        }
+
+        /* Subtle grain on all sections */
+        .grain-overlay {
+            background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27300%27 height=%27300%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.75%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27300%27 height=%27300%27 filter=%27url(%23n)%27 opacity=%270.06%27/%3E%3C/svg%27');
+            background-size: 300px;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+
+        .hero-title {
+            font-size: 5.2rem;
+            line-height: 0.98;
+            font-weight: 700;
+            letter-spacing: -0.065em;
+        }
+
+        .travel-stat {
+            font-size: 0.875rem;
+            letter-spacing: -0.01em;
+        }
+
+        .section-divider {
+            background: linear-gradient(to right, transparent, rgba(192,160,255,0.1), transparent);
+        }
+
+        /* Scroll animation styles */
+        .parallax-layer {
+            transition: transform 0.1s ease-out;
+        }
+
+        .journey-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .journey-card:hover {
+            transform: translateY(-10px) scale(1.01);
+        }
+    </style>
+</head>
+<body class="bg-[#0a0814] text-white overflow-x-hidden">
+    <!-- Futuristic Animated Navbar -->
+    <nav class="futuristic-nav fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex items-center gap-x-2">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#c0a0ff] to-[#7b68ee] flex items-center justify-center">
+                            <span class="font-bold text-xl tracking-tighter text-white">A</span>
+                        </div>
+                        <div>
+                            <span class="font-bold tracking-tighter text-3xl">AETHER</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Animated Nav Tabs -->
+                <div class="hidden md:flex items-center bg-white/5 rounded-3xl p-1.5 backdrop-blur-xl border border-white/10">
+                    <div onclick="document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' })" 
+                         class="nav-tab px-6 py-2 text-sm font-medium cursor-pointer text-white/90 hover:text-white active">Discover</div>
+                    <div onclick="document.getElementById('journeys').scrollIntoView({ behavior: 'smooth' })" 
+                         class="nav-tab px-6 py-2 text-sm font-medium cursor-pointer text-white/90 hover:text-white">Journeys</div>
+                    <div onclick="document.getElementById('experiences').scrollIntoView({ behavior: 'smooth' })" 
+                         class="nav-tab px-6 py-2 text-sm font-medium cursor-pointer text-white/90 hover:text-white">Experiences</div>
+                    <div onclick="document.getElementById('stories').scrollIntoView({ behavior: 'smooth' })" 
+                         class="nav-tab px-6 py-2 text-sm font-medium cursor-pointer text-white/90 hover:text-white">Stories</div>
+                </div>
+                
+                <div class="flex items-center gap-x-3">
+                    <!-- Navbar CTA -->
+                    <button onclick="showBookingModal()"
+                            class="px-6 py-[9px] text-sm font-semibold btn-liquid rounded-3xl flex items-center justify-center text-white text-sm tracking-tight px-6">
+                        Begin Journey
+                    </button>
+                    
+                    <!-- Account (pure text) -->
+                    <div class="hidden sm:flex items-center gap-x-1.5 px-4 py-2 text-sm cursor-pointer hover:bg-white/5 transition-colors rounded-3xl" onclick="showLoginModal()">
+                        <span class="font-medium">Account</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION - Inspired by tailark/hero-section-5 + energy-beam + comet-hero + aether-hero -->
+    <section class="min-h-screen relative flex items-center pt-16">
+        <!-- Rich Animated Background -->
+        <div class="absolute inset-0 hero-bg z-0"></div>
+        
+        <!-- Aurora Waves -->
+        <div class="absolute inset-0 overflow-hidden z-0">
+            <div class="aurora-wave aurora-1"></div>
+            <div class="aurora-wave aurora-2" style="animation-delay: -8s;"></div>
+            <div class="aurora-wave aurora-3" style="animation-delay: -16s;"></div>
+        </div>
+        
+        <!-- Galaxy / Stars -->
+        <div class="absolute inset-0 z-0 galaxy-stars"></div>
+        
+        <!-- Subtle grain -->
+        <div class="absolute inset-0 grain z-10 opacity-60"></div>
+        
+        <!-- Liquid metal / vortex accents -->
+        <div class="absolute inset-0 z-0" style="background: radial-gradient(circle at 65% 35%, rgba(192,160,255,0.06) 0%, transparent 45%);"></div>
+        
+        <!-- Hero Content -->
+        <div class="max-w-screen-2xl mx-auto px-8 relative z-20 pt-8 pb-20">
+            <div class="max-w-5xl">
+                <!-- Badge -->
+                <div class="inline-flex items-center px-4 py-1.5 rounded-3xl bg-white/5 border border-white/10 mb-6">
+                    <div class="flex items-center gap-x-2">
+                        <div class="w-2 h-2 rounded-full bg-[#c0a0ff] animate-pulse"></div>
+                        <span class="text-xs uppercase font-semibold tracking-[1.5px]">2026 Collection Open</span>
+                    </div>
+                </div>
+                
+                <h1 class="hero-title heading-serif max-w-4xl leading-none">
+                    Travel to places<br>that <span class="bg-gradient-to-r from-[#c0a0ff] to-[#7b68ee] bg-clip-text text-transparent">redefine</span> you.
+                </h1>
+                
+                <p class="max-w-lg mt-6 text-xl text-white/70 premium-text">
+                    Curated expeditions to the world's most extraordinary destinations. 
+                    Intimate. Intentional. Unforgettable.
+                </p>
+                
+                <div class="flex flex-wrap gap-3 mt-10">
+                    <!-- Shiny / Liquid button -->
+                    <button onclick="document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' })" 
+                            class="btn btn-shiny text-base font-semibold px-8 py-[17px] rounded-3xl flex items-center justify-center tracking-tight">
+                        Explore Destinations
+                    </button>
+                    
+                    <!-- Liquid metal button -->
+                    <button onclick="showBookingModal()" 
+                            class="btn btn-liquid text-base font-semibold px-8 py-[17px] rounded-3xl flex items-center justify-center tracking-tight">
+                        Reserve Your Place
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-x-8 mt-11">
+                    <div>
+                        <div class="flex -space-x-2">
+                            <div class="w-7 h-7 rounded-full bg-white/90 border border-white/30"></div>
+                            <div class="w-7 h-7 rounded-full bg-[#c0a0ff]/90 border border-white/30"></div>
+                            <div class="w-7 h-7 rounded-full bg-[#7b68ee]/90 border border-white/30"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-xs font-medium text-white/70">Trusted by 2,400+ travelers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center z-20">
+            <div class="text-xs tracking-[2px] font-medium text-white/40 mb-2">SCROLL TO BEGIN</div>
+            <div class="w-px h-9 bg-gradient-to-b from-transparent via-white/30 to-transparent"></div>
+        </div>
+        
+        <!-- Subtle floating particles -->
+        <div id="hero-particles" class="absolute inset-0 z-10 pointer-events-none"></div>
+    </section>
+    
+    <!-- STATS BAR (subtle, premium) -->
+    <div class="max-w-screen-2xl mx-auto px-8 border-t border-white/10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 py-8">
+            <div class="flex flex-col items-center md:items-start">
+                <div class="text-4xl font-bold tracking-tighter">142</div>
+                <div class="text-xs text-white/60 tracking-wider mt-1">DESTINATIONS</div>
+            </div>
+            <div class="flex flex-col items-center md:items-start">
+                <div class="text-4xl font-bold tracking-tighter">98</div>
+                <div class="text-xs text-white/60 tracking-wider mt-1">EXPEDITIONS THIS YEAR</div>
+            </div>
+            <div class="flex flex-col items-center md:items-start">
+                <div class="text-4xl font-bold tracking-tighter">94</div>
+                <div class="text-xs text-white/60 tracking-wider mt-1">COUNTRIES EXPLORED</div>
+            </div>
+            <div class="flex flex-col items-center md:items-start">
+                <div class="text-4xl font-bold tracking-tighter">4.98</div>
+                <div class="text-xs text-white/60 tracking-wider mt-1">AVERAGE GUEST RATING</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- DESTINATIONS SECTION - Masonry + Scroll Animation -->
+    <section id="destinations" class="max-w-screen-2xl mx-auto px-8 pt-16 pb-6">
+        <div class="flex items-end justify-between mb-8">
+            <div>
+                <span class="uppercase text-xs tracking-[3px] font-semibold text-[#c0a0ff]">Curated 2026</span>
+                <h2 class="section-header heading-serif">Extraordinary places.</h2>
+            </div>
+            <button onclick="document.getElementById('journeys').scrollIntoView({ behavior: 'smooth' })" 
+                    class="hidden md:flex btn btn-liquid text-sm font-semibold px-6 py-3.5 rounded-3xl">
+                View full atlas
+            </button>
+        </div>
+        
+        <!-- Masonry grid with scroll animations (inspired by masonry + scroll-portrait) -->
+        <div class="masonry-grid gap-5">
+            <!-- Destination 1 -->
+            <div class="dest-card bg-[#11101b] border border-white/10 rounded-3xl overflow-hidden mb-5 reveal scroll-reveal" style="transition-delay: 80ms">
+                <div class="relative h-[260px]">
+                    <!-- Background simulation: Aurora / topo style -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#2a234f] via-[#1f1c3f] to-[#11101b]"></div>
+                    <div class="absolute inset-0" style="background: radial-gradient(circle at 70% 30%, rgba(192, 160, 255, 0.12) 0%, transparent 60%);"></div>
+                    <div class="absolute inset-0 grain"></div>
+                    
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <div class="uppercase tracking-[1px] text-xs text-white/60">Patagonia</div>
+                                <h3 class="text-3xl font-bold tracking-tighter">The Eternal Dunes</h3>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-white/50">21 days</div>
+                                <div class="text-base font-semibold">$18,500</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-5 right-5 px-3 py-1 bg-black/50 backdrop-blur-md text-xs font-medium rounded-2xl flex items-center">
+                        <span class="text-emerald-300">12 spots left</span>
+                    </div>
+                </div>
+                
+                <div class="px-6 py-5 flex justify-between items-center text-sm">
+                    <div>
+                        <span class="font-medium">March — May 2026</span>
+                    </div>
+                    <button onclick="selectDestination(this, 'The Eternal Dunes')" 
+                            class="text-xs uppercase tracking-widest px-5 py-[7px] font-medium rounded-[2rem] bg-white/10 hover:bg-white/15 transition-colors">View details</button>
+                </div>
+            </div>
+            
+            <!-- Destination 2 -->
+            <div class="dest-card bg-[#11101b] border border-white/10 rounded-3xl overflow-hidden mb-5 reveal scroll-reveal" style="transition-delay: 150ms">
+                <div class="relative h-[260px]">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#1a2f4a] via-[#0f233a] to-[#11101b]"></div>
+                    <div class="absolute inset-0" style="background: radial-gradient(circle at 25% 75%, rgba(92, 225, 230, 0.15) 0%, transparent 55%);"></div>
+                    <div class="absolute inset-0 grain"></div>
+                    
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <div class="uppercase tracking-[1px] text-xs text-white/60">Iceland</div>
+                                <h3 class="text-3xl font-bold tracking-tighter">Celestial Archipelago</h3>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-white/50">14 days</div>
+                                <div class="text-base font-semibold">$14,800</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-5 right-5 px-3 py-1 bg-black/50 backdrop-blur-md text-xs font-medium rounded-2xl flex items-center">
+                        <span class="text-emerald-300">6 spots left</span>
+                    </div>
+                </div>
+                
+                <div class="px-6 py-5 flex justify-between items-center text-sm">
+                    <div>
+                        <span class="font-medium">June — July 2026</span>
+                    </div>
+                    <button onclick="selectDestination(this, 'Celestial Archipelago')" 
+                            class="text-xs uppercase tracking-widest px-5 py-[7px] font-medium rounded-[2rem] bg-white/10 hover:bg-white/15 transition-colors">View details</button>
+                </div>
+            </div>
+            
+            <!-- Destination 3 -->
+            <div class="dest-card bg-[#11101b] border border-white/10 rounded-3xl overflow-hidden mb-5 reveal scroll-reveal" style="transition-delay: 230ms">
+                <div class="relative h-[260px]">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#2c1f42] via-[#1a1630] to-[#11101b]"></div>
+                    <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 50%, rgba(192, 160, 255, 0.13) 0%, transparent 60%);"></div>
+                    <div class="absolute inset-0 grain"></div>
+                    
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <div class="uppercase tracking-[1px] text-xs text-white/60">New Zealand</div>
+                                <h3 class="text-3xl font-bold tracking-tighter">Obsidian Ranges</h3>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-white/50">18 days</div>
+                                <div class="text-base font-semibold">$22,900</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-5 right-5 px-3 py-1 bg-black/50 backdrop-blur-md text-xs font-medium rounded-2xl flex items-center">
+                        <span class="text-emerald-300">18 spots left</span>
+                    </div>
+                </div>
+                
+                <div class="px-6 py-5 flex justify-between items-center text-sm">
+                    <div>
+                        <span class="font-medium">Sept — Oct 2026</span>
+                    </div>
+                    <button onclick="selectDestination(this, 'Obsidian Ranges')" 
+                            class="text-xs uppercase tracking-widest px-5 py-[7px] font-medium rounded-[2rem] bg-white/10 hover:bg-white/15 transition-colors">View details</button>
+                </div>
+            </div>
+            
+            <!-- Destination 4 -->
+            <div class="dest-card bg-[#11101b] border border-white/10 rounded-3xl overflow-hidden mb-5 reveal scroll-reveal" style="transition-delay: 280ms">
+                <div class="relative h-[260px]">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#1a3b3b] via-[#0d2626] to-[#11101b]"></div>
+                    <div class="absolute inset-0" style="background: radial-gradient(circle at 80% 20%, rgba(92, 225, 230, 0.18) 0%, transparent 55%);"></div>
+                    <div class="absolute inset-0 grain"></div>
+                    
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <div class="uppercase tracking-[1px] text-xs text-white/60">Maldives</div>
+                                <h3 class="text-3xl font-bold tracking-tighter">Luminous Atolls</h3>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-white/50">9 days</div>
+                                <div class="text-base font-semibold">$11,400</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-5 right-5 px-3 py-1 bg-black/50 backdrop-blur-md text-xs font-medium rounded-2xl flex items-center">
+                        <span class="text-emerald-300">3 spots left</span>
+                    </div>
+                </div>
+                
+                <div class="px-6 py-5 flex justify-between items-center text-sm">
+                    <div>
+                        <span class="font-medium">April — May 2026</span>
+                    </div>
+                    <button onclick="selectDestination(this, 'Luminous Atolls')" 
+                            class="text-xs uppercase tracking-widest px-5 py-[7px] font-medium rounded-[2rem] bg-white/10 hover:bg-white/15 transition-colors">View details</button>
+                </div>
+            </div>
+            
+            <!-- Destination 5 -->
+            <div class="dest-card bg-[#11101b] border border-white/10 rounded-3xl overflow-hidden mb-5 reveal scroll-reveal" style="transition-delay: 350ms">
+                <div class="relative h-[260px]">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#2c2538] via-[#1b1828] to-[#11101b]"></div>
+                    <div class="absolute inset-0" style="background: radial-gradient(circle at 35% 80%, rgba(120, 180, 255, 0.12) 0%, transparent 50%);"></div>
+                    <div class="absolute inset-0 grain"></div>
+                    
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <div class="uppercase tracking-[1px] text-xs text-white/60">Tanzania</div>
+                                <h3 class="text-3xl font-bold tracking-tighter">The Whispering Plains</h3>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-white/50">11 days</div>
+                                <div class="text-base font-semibold">$15,750</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-5 right-5 px-3 py-1 bg-black/50 backdrop-blur-md text-xs font-medium rounded-2xl flex items-center">
+                        <span class="text-emerald-300">9 spots left</span>
+                    </div>
+                </div>
+                
+                <div class="px-6 py-5 flex justify-between items-center text-sm">
+                    <div>
+                        <span class="font-medium">Aug — Sept 2026</span>
+                    </div>
+                    <button onclick="selectDestination(this, 'The Whispering Plains')" 
+                            class="text-xs uppercase tracking-widest px-5 py-[7px] font-medium rounded-[2rem] bg-white/10 hover:bg-white/15 transition-colors">View details</button>
+                </div>
+            </div>
+            
+            <!-- Destination 6 -->
+            <div class="dest-card bg-[#11101b] border border-white/10 rounded-3xl overflow-hidden mb-5 reveal scroll-reveal" style="transition-delay: 410ms">
+                <div class="relative h-[260px]">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#3a2f22] via-[#221c15] to-[#11101b]"></div>
+                    <div class="absolute inset-0" style="background: radial-gradient(circle at 20% 60%, rgba(255, 200, 120, 0.1) 0%, transparent 60%);"></div>
+                    <div class="absolute inset-0 grain"></div>
+                    
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <div class="uppercase tracking-[1px] text-xs text-white/60">Chile</div>
+                                <h3 class="text-3xl font-bold tracking-tighter">Halide Peaks</h3>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-white/50">26 days</div>
+                                <div class="text-base font-semibold">$29,500</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-5 right-5 px-3 py-1 bg-black/50 backdrop-blur-md text-xs font-medium rounded-2xl flex items-center">
+                        <span class="text-emerald-300">4 spots left</span>
+                    </div>
+                </div>
+                
+                <div class="px-6 py-5 flex justify-between items-center text-sm">
+                    <div>
+                        <span class="font-medium">Nov 2026 — Feb 2027</span>
+                    </div>
+                    <button onclick="selectDestination(this, 'Halide Peaks')" 
+                            class="text-xs uppercase tracking-widest px-5 py-[7px] font-medium rounded-[2rem] bg-white/10 hover:bg-white/15 transition-colors">View details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- JOURNEYS SECTION - Scroll animation + flow gradient hero style -->
+    <section id="journeys" class="max-w-screen-2xl mx-auto px-8 py-20">
+        <div class="mb-10">
+            <div class="flex justify-between items-baseline">
+                <div>
+                    <span class="text-xs font-semibold tracking-[3px] text-[#c0a0ff]">SIGNATURE SERIES</span>
+                    <h2 class="section-header heading-serif tracking-tighter">Signature Journeys</h2>
+                </div>
+                <button onclick="showBookingModal()" 
+                        class="btn btn-liquid px-7 py-3.5 text-sm font-semibold rounded-3xl hidden md:flex">
+                    See full calendar
+                </button>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Journey Card 1 -->
+            <div class="journey-card bg-[#11101b] border border-white/10 rounded-3xl overflow-hidden reveal scroll-reveal">
+                <div class="p-7">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 text-xs font-semibold tracking-wider bg-white/10 rounded-full">14 nights</span>
+                        <span class="font-semibold text-lg">$14,800</span>
+                    </div>
+                    
+                    <h4 class="text-[1.65rem] leading-none tracking-tighter font-semibold mb-2">Aurora Odyssey</h4>
+                    <p class="text-white/70 text-sm leading-relaxed">A private expedition to chase the northern lights across the untouched Arctic.</p>
+                    
+                    <div class="flex justify-between items-center mt-8">
+                        <div class="text-xs">
+                            <span class="font-semibold">Mar 12 — Mar 26</span><br>
+                            <span class="text-white/50">2026</span>
+                        </div>
+                        <button onclick="selectDestination(this, 'Aurora Odyssey')" 
+                                class="btn btn-shiny px-6 py-3 text-xs font-semibold rounded-3xl">Reserve</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Journey Card 2 -->
+            <div class="journey-card bg-[#11101b] border border-white/10 rounded-3xl overflow-hidden reveal scroll-reveal" style="transition-delay: 120ms">
+                <div class="p-7">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 text-xs font-semibold tracking-wider bg-white/10 rounded-full">21 nights</span>
+                        <span class="font-semibold text-lg">$27,500</span>
+                    </div>
+                    
+                    <h4 class="text-[1.65rem] leading-none tracking-tighter font-semibold mb-2">Echoes of the Cosmos</h4>
+                    <p class="text-white/70 text-sm leading-relaxed">A journey through Patagonia and the Atacama Desert, guided by astronomers and local guardians.</p>
+                    
+                    <div class="flex justify-between items-center mt-8">
+                        <div class="text-xs">
+                            <span class="font-semibold">Apr 4 — Apr 25</span><br>
+                            <span class="text-white/50">2026</span>
+                        </div>
+                        <button onclick="selectDestination(this, 'Echoes of the Cosmos')" 
+                                class="btn btn-shiny px-6 py-3 text-xs font-semibold rounded-3xl">Reserve</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Journey Card 3 -->
+            <div class="journey-card bg-[#11101b] border border-white/10 rounded-3xl overflow-hidden reveal scroll-reveal" style="transition-delay: 200ms">
+                <div class="p-7">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 text-xs font-semibold tracking-wider bg-white/10 rounded-full">9 nights</span>
+                        <span class="font-semibold text-lg">$9,900</span>
+                    </div>
+                    
+                    <h4 class="text-[1.65rem] leading-none tracking-tighter font-semibold mb-2">The Liquid Horizon</h4>
+                    <p class="text-white/70 text-sm leading-relaxed">Private yacht expedition through the Luminous Atolls, where sea meets sky in perfect harmony.</p>
+                    
+                    <div class="flex justify-between items-center mt-8">
+                        <div class="text-xs">
+                            <span class="font-semibold">May 2 — May 11</span><br>
+                            <span class="text-white/50">2026</span>
+                        </div>
+                        <button onclick="selectDestination(this, 'The Liquid Horizon')" 
+                                class="btn btn-shiny px-6 py-3 text-xs font-semibold rounded-3xl">Reserve</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- EXPERIENCES SECTION - Inspired by scroll animations + flow gradient -->
+    <section id="experiences" class="max-w-screen-2xl mx-auto px-8 py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <div class="lg:col-span-5">
+                <div class="sticky top-10">
+                    <span class="text-xs font-semibold tracking-[3px] text-[#c0a0ff]">THE AETHER EXPERIENCE</span>
+                    <h2 class="section-header heading-serif leading-none mt-1">Designed to be<br>felt, not just seen.</h2>
+                    
+                    <div class="mt-7 max-w-sm text-white/70 text-[15px]">
+                        Every journey is handcrafted with an unwavering focus on presence, connection, and discovery.
+                    </div>
+                    
+                    <div class="mt-6">
+                        <button onclick="showBookingModal()" class="btn btn-liquid px-7 py-[15px] font-semibold rounded-3xl text-sm">
+                            Design your journey
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-7">
+                <div class="space-y-5">
+                    <!-- Experience Item -->
+                    <div class="reveal scroll-reveal bg-[#11101b] border border-white/10 p-6 rounded-3xl flex gap-5">
+                        <div class="flex-1">
+                            <div class="font-semibold text-xl tracking-tight">Private Immersion</div>
+                            <div class="text-white/70 mt-1">Intimate access to remote landscapes with only 8 travelers per journey.</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs font-semibold tracking-wider text-[#c0a0ff]">EXCLUSIVE</div>
+                        </div>
+                    </div>
+                    
+                    <div class="reveal scroll-reveal bg-[#11101b] border border-white/10 p-6 rounded-3xl flex gap-5" style="transition-delay: 100ms">
+                        <div class="flex-1">
+                            <div class="font-semibold text-xl tracking-tight">Sensory Journeys</div>
+                            <div class="text-white/70 mt-1">Thoughtfully crafted moments: silent sunrises, guided night walks, and private cultural exchanges.</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs font-semibold tracking-wider text-[#c0a0ff]">IMMERSIVE</div>
+                        </div>
+                    </div>
+                    
+                    <div class="reveal scroll-reveal bg-[#11101b] border border-white/10 p-6 rounded-3xl flex gap-5" style="transition-delay: 200ms">
+                        <div class="flex-1">
+                            <div class="font-semibold text-xl tracking-tight">Legacy Impact</div>
+                            <div class="text-white/70 mt-1">Each journey contributes to long-term conservation efforts in every region visited.</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs font-semibold tracking-wider text-[#c0a0ff]">RESPONSIBLE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- STORIES / TESTIMONIALS SECTION - Scroll animation inspired -->
+    <section id="stories" class="max-w-screen-2xl mx-auto px-8 py-20 border-t border-white/10">
+        <div class="flex items-baseline justify-between mb-9">
+            <div>
+                <span class="text-xs uppercase font-semibold tracking-[3px]">Voices from the road</span>
+                <h2 class="section-header heading-serif">Stories from Aether.</h2>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            
+            <!-- Testimonial 1 -->
+            <div class="bg-[#11101b] p-7 rounded-3xl border border-white/10 reveal scroll-reveal">
+                <div class="mb-4">
+                    <div class="font-semibold">“The most transformative experience of my life.”</div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div>
+                        <div class="font-medium">Sofia Patel</div>
+                        <div class="text-xs text-white/60">Founder, Atelier &amp; Co</div>
+                    </div>
+                </div>
+                <div class="mt-5 text-xs text-white/50">— Aurora Odyssey, 2025</div>
+            </div>
+            
+            <div class="bg-[#11101b] p-7 rounded-3xl border border-white/10 reveal scroll-reveal" style="transition-delay: 130ms">
+                <div class="mb-4">
+                    <div class="font-semibold">“I returned feeling completely reset. The way they craft the experience is unmatched.”</div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div>
+                        <div class="font-medium">Marcus Rivera</div>
+                        <div class="text-xs text-white/60">Creative Director, Vesper</div>
+                    </div>
+                </div>
+                <div class="mt-5 text-xs text-white/50">— Echoes of the Cosmos, 2025</div>
+            </div>
+            
+            <div class="bg-[#11101b] p-7 rounded-3xl border border-white/10 reveal scroll-reveal" style="transition-delay: 220ms">
+                <div class="mb-4">
+                    <div class="font-semibold">“Everything felt intentional. The landscapes, the people, the silence. I will never forget it.”</div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div>
+                        <div class="font-medium">Elena Voss</div>
+                        <div class="text-xs text-white/60">Architect</div>
+                    </div>
+                </div>
+                <div class="mt-5 text-xs text-white/50">— The Liquid Horizon, 2025</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FINAL CTA - Flow gradient hero style -->
+    <div class="max-w-screen-2xl mx-auto px-8 pb-16">
+        <div class="bg-gradient-to-br from-[#1a1630] to-[#11101b] border border-white/10 rounded-[3.5rem] p-10 md:p-16 relative overflow-hidden">
+            <!-- Background accents -->
+            <div class="absolute inset-0 aurora-bg opacity-40"></div>
+            <div class="absolute inset-0 grain"></div>
+            
+            <div class="relative max-w-lg z-10">
+                <h2 class="text-5xl leading-[1.05] heading-serif font-bold tracking-tighter">Ready to begin your next chapter?</h2>
+                <p class="mt-4 text-white/70 max-w-sm">The most meaningful journeys are the ones we take together.</p>
+                
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <button onclick="showBookingModal()" 
+                            class="btn btn-primary px-9 py-4 rounded-3xl font-semibold text-base tracking-tight">
+                        Begin your journey
+                    </button>
+                    
+                    <button onclick="document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' })" 
+                            class="btn btn-ghost px-7 py-4 rounded-3xl font-semibold text-base tracking-tight">
+                        Browse the atlas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Minimal elegant footer -->
+    <footer class="max-w-screen-2xl mx-auto px-8 pt-4 pb-8 border-t border-white/10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-y-4 text-sm">
+            <div class="flex items-center gap-x-5 text-white/60">
+                <div>© AETHER 2026</div>
+                <div class="hidden md:block">•</div>
+                <div class="flex gap-x-5">
+                    <span class="cursor-pointer hover:text-white transition-colors">Journal</span>
+                    <span class="cursor-pointer hover:text-white transition-colors">Manifesto</span>
+                    <span class="cursor-pointer hover:text-white transition-colors">Sustainability</span>
+                </div>
+            </div>
+            
+            <div class="text-xs text-white/50">
+                Designed for those who seek the extraordinary.
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Booking Modal -->
+    <div id="booking-modal" onclick="hideBookingModal(event)" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xl z-[999] flex items-center justify-center p-6">
+        <div onclick="event.stopImmediatePropagation()" class="bg-[#11101b] border border-white/10 w-full max-w-lg rounded-3xl overflow-hidden">
+            <div class="px-7 pt-7 pb-5">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <div class="font-semibold text-xl">Begin your journey</div>
+                        <div class="text-sm text-white/60">Select a destination</div>
+                    </div>
+                    <button onclick="hideBookingModal()" class="text-3xl leading-none font-light text-white/60 hover:text-white transition-colors">&times;</button>
+                </div>
+                
+                <div class="mt-6 space-y-2">
+                    <div onclick="bookJourney('The Eternal Dunes')" class="cursor-pointer hover:bg-white/5 transition-colors p-4 flex justify-between items-center rounded-2xl border border-white/10">
+                        <div>
+                            <div class="font-medium">The Eternal Dunes</div>
+                            <div class="text-sm text-white/60">Patagonia • 21 days • $18,500</div>
+                        </div>
+                        <div class="text-xs px-4 py-1 bg-white/10 rounded-3xl text-center font-medium">Select</div>
+                    </div>
+                    
+                    <div onclick="bookJourney('Celestial Archipelago')" class="cursor-pointer hover:bg-white/5 transition-colors p-4 flex justify-between items-center rounded-2xl border border-white/10">
+                        <div>
+                            <div class="font-medium">Celestial Archipelago</div>
+                            <div class="text-sm text-white/60">Iceland • 14 days • $14,800</div>
+                        </div>
+                        <div class="text-xs px-4 py-1 bg-white/10 rounded-3xl text-center font-medium">Select</div>
+                    </div>
+                    
+                    <div onclick="bookJourney('Obsidian Ranges')" class="cursor-pointer hover:bg-white/5 transition-colors p-4 flex justify-between items-center rounded-2xl border border-white/10">
+                        <div>
+                            <div class="font-medium">Obsidian Ranges</div>
+                            <div class="text-sm text-white/60">New Zealand • 18 days • $22,900</div>
+                        </div>
+                        <div class="text-xs px-4 py-1 bg-white/10 rounded-3xl text-center font-medium">Select</div>
+                    </div>
+                    
+                    <div onclick="bookJourney('Luminous Atolls')" class="cursor-pointer hover:bg-white/5 transition-colors p-4 flex justify-between items-center rounded-2xl border border-white/10">
+                        <div>
+                            <div class="font-medium">Luminous Atolls</div>
+                            <div class="text-sm text-white/60">Maldives • 9 days • $11,400</div>
+                        </div>
+                        <div class="text-xs px-4 py-1 bg-white/10 rounded-3xl text-center font-medium">Select</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="px-7 py-5 border-t border-white/10 flex justify-end items-center bg-black/20">
+                <button onclick="hideBookingModal()" class="px-6 text-sm font-medium text-white/70 hover:text-white">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Login Modal (matches auth page style) -->
+    <div id="login-modal" onclick="hideLoginModal(event)" class="hidden fixed inset-0 bg-black/80 backdrop-blur-3xl z-[999] flex items-center justify-center p-5">
+        <div onclick="event.stopImmediatePropagation()" class="bg-[#11101b] border border-white/10 rounded-3xl w-full max-w-md overflow-hidden">
+            <div class="px-8 pt-8 pb-6">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <span class="font-semibold text-2xl">Welcome back</span>
+                    </div>
+                    <button onclick="hideLoginModal()" class="text-3xl leading-none text-white/60 hover:text-white">&times;</button>
+                </div>
+                
+                <div class="space-y-5">
+                    <div>
+                        <div class="text-xs tracking-wider mb-1.5 text-white/70">EMAIL</div>
+                        <input type="text" value="elena.voss@studio.co" class="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm rounded-2xl focus:outline-none focus:border-white/30">
+                    </div>
+                    
+                    <div>
+                        <div class="text-xs tracking-wider mb-1.5 text-white/70">PASSWORD</div>
+                        <input type="password" value="••••••••" class="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm rounded-2xl focus:outline-none focus:border-white/30">
+                    </div>
+                    
+                    <div class="flex justify-between text-xs pt-1">
+                        <div class="flex items-center gap-x-2 cursor-pointer">
+                            <div class="w-3.5 h-3.5 border border-white/30 rounded-sm"></div>
+                            <span class="text-xs">Remember me</span>
+                        </div>
+                        <div class="text-[#c0a0ff] cursor-pointer">Forgot password?</div>
+                    </div>
+                </div>
+                
+                <button onclick="loginUser()" class="mt-7 w-full bg-white text-black py-[15px] text-sm font-semibold rounded-3xl btn-shiny">
+                    Sign in
+                </button>
+                
+                <div class="text-center mt-7 text-xs">
+                    <span class="text-white/50">New to Aether?</span> 
+                    <span onclick="switchToSignup()" class="text-[#c0a0ff] cursor-pointer font-medium">Create an account</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#c0a0ff');
+            
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            'serif-custom': ['Playfair Display', 'Georgia', 'serif']
+                        }
+                    }
+                }
+            };
+        }
+        
+        // Scroll reveal animations
+        function initScrollAnimations() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: "0px 0px -80px 0px"
+            });
+            
+            reveals.forEach(reveal => {
+                observer.observe(reveal);
+            });
+            
+            // Additional scroll-triggered parallax / morph effect on destinations
+            const destCards = document.querySelectorAll('.dest-card');
+            destCards.forEach((card, index) => {
+                const delay = index * 60;
+                card.style.transitionDelay = `${delay}ms`;
+                
+                // Slight parallax on scroll for cards
+                window.addEventListener('scroll', () => {
+                    if (card.getBoundingClientRect().top < window.innerHeight * 1.1) {
+                        const scrolled = (window.scrollY - card.offsetTop + 400) * 0.02;
+                        if (scrolled < 25 && scrolled > -30) {
+                            card.style.transform = `translateY(${scrolled}px)`;
+                        }
+                    }
+                }, { passive: true });
+            });
+        }
+        
+        // Hero particles (subtle generative style)
+        function createHeroParticles() {
+            const container = document.getElementById('hero-particles');
+            if (!container) return;
+            
+            for (let i = 0; i < 55; i++) {
+                const particle = document.createElement('div');
+                
+                const size = Math.random() * 3.5 + 1.2;
+                particle.style.position = 'absolute';
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = (Math.random() > 0.65) ? '#c0a0ff' : '#ffffff';
+                particle.style.borderRadius = '50%';
+                particle.style.opacity = Math.random() * 0.6 + 0.2;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.pointerEvents = 'none';
+                
+                // subtle animation
+                const duration = Math.random() * 22 + 18;
+                particle.style.transition = `all ${duration}s linear`;
+                
+                container.appendChild(particle);
+                
+                // Gentle floating motion
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.animate([
+                            { transform: `translate(0, 0)` },
+                            { transform: `translate(${Math.random() * 70 - 35}px, ${Math.random() * 90 - 40}px)` }
+                        ], {
+                            duration: duration * 1000,
+                            iterations: Infinity,
+                            direction: 'alternate',
+                            easing: 'ease-in-out'
+                        });
+                    }
+                }, 120);
+            }
+            
+            // Add occasional shooting star effect
+            setInterval(() => {
+                if (Math.random() < 0.4) {
+                    const star = document.createElement('div');
+                    star.style.position = 'absolute';
+                    star.style.width = '1.5px';
+                    star.style.height = '1.5px';
+                    star.style.background = '#c0a0ff';
+                    star.style.borderRadius = '50%';
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 30}%`;
+                    star.style.opacity = Math.random() * 0.4 + 0.3;
+                    container.appendChild(star);
+                    
+                    const duration = Math.random() * 1400 + 700;
+                    
+                    star.animate([
+                        { 
+                            transform: `translate(0, 0)`,
+                            opacity: star.style.opacity
+                        },
+                        { 
+                            transform: `translate(${Math.random() * 190 + 60}px, ${Math.random() * 180 + 60}px)`,
+                            opacity: 0
+                        }
+                    ], {
+                        duration: duration,
+                        easing: 'ease-out'
+                    }).onfinish = () => {
+                        if (star.parentNode) star.parentNode.removeChild(star);
+                    };
+                }
+            }, 2600);
+        }
+        
+        // Navbar active tab highlighting
+        function initNavbar() {
+            const navTabs = document.querySelectorAll('.nav-tab');
+            
+            navTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    navTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Reset active state after some time
+                    setTimeout(() => {
+                        this.classList.remove('active');
+                    }, 1600);
+                });
+            });
+            
+            // Make nav responsive on scroll
+            let lastScroll = 0;
+            window.addEventListener('scroll', () => {
+                const nav = document.querySelector('nav');
+                if (!nav) return;
+                
+                if (window.scrollY > 80) {
+                    nav.style.boxShadow = '0 10px 30px -10px rgb(0 0 0 / 0.3)';
+                } else {
+                    nav.style.boxShadow = 'none';
+                }
+            });
+        }
+        
+        // Destination selection handler
+        function selectDestination(element, destinationName) {
+            // Show a quick toast
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translate(-50%, 0);background:#11101b;border:1px solid rgba(255,255,255,0.1);padding:11px 22px;border-radius:9999px;box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.15);z-index:9999;';
+            toast.innerHTML = `<div class="flex items-center gap-x-2 text-sm"><span class="font-medium">${destinationName}</span> <span class="text-xs px-3 py-px text-[#c0a0ff]">added to your itinerary</span></div>`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s ease';
+                toast.style.opacity = '0';
+                
+                setTimeout(function() {
+                    if (toast && toast.parentNode) toast.parentNode.removeChild(toast);
+                    
+                    // Show the booking modal after toast
+                    showBookingModal();
+                }, 280);
+            }, 1800);
+        }
+        
+        // Booking modal
+        let currentDestination = '';
+        
+        function showBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.style.display = 'flex';
+            modal.classList.remove('hidden');
+        }
+        
+        function hideBookingModal(e) {
+            const modal = document.getElementById('booking-modal');
+            if (!e || e.target.id === 'booking-modal') {
+                modal.style.display = 'none';
+                modal.classList.add('hidden');
+            }
+        }
+        
+        function bookJourney(destination) {
+            hideBookingModal();
+            
+            setTimeout(() => {
+                const confirmation = document.createElement('div');
+                confirmation.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translate(-50%,0);background:#11101b;border:1px solid rgba(192,160,255,0.25);padding:14px 26px;border-radius:3rem;box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.3);z-index:99999;';
+                
+                confirmation.innerHTML = `
+                    <div class="flex items-center gap-x-3">
+                        <div class="text-sm">
+                            <span class="font-medium">Thank you.</span> 
+                            <span class="text-white/70">Your reservation request for <strong>${destination}</strong> has been received.</span>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(confirmation);
+                
+                setTimeout(() => {
+                    confirmation.style.transition = 'all .3s ease';
+                    confirmation.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        confirmation.parentNode.removeChild(confirmation);
+                    }, 300);
+                }, 3800);
+            }, 700);
+        }
+        
+        // Login modal
+        function showLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.style.display = 'flex';
+            modal.classList.remove('hidden');
+        }
+        
+        function hideLoginModal(e) {
+            const modal = document.getElementById('login-modal');
+            if (!e || e.target.id === 'login-modal') {
+                modal.style.display = 'none';
+                modal.classList.add('hidden');
+            }
+        }
+        
+        function loginUser() {
+            const modal = document.getElementById('login-modal');
+            modal.style.display = 'none';
+            modal.classList.add('hidden');
+            
+            setTimeout(() => {
+                const toast = document.createElement('div');
+                toast.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translate(-50%,0);background:#11101b;border:1px solid rgba(255,255,255,0.1);padding:13px 24px;border-radius:3rem;z-index:9999;';
+                toast.innerHTML = `<div class="px-1 flex items-center"><span class="font-medium text-sm">Signed in successfully.</span></div>`;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.transition = 'all .3s ease';
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.parentNode.removeChild(toast), 200);
+                }, 1600);
+            }, 450);
+        }
+        
+        function switchToSignup() {
+            const loginModal = document.getElementById('login-modal');
+            loginModal.style.display = 'none';
+            loginModal.classList.add('hidden');
+            
+            setTimeout(() => {
+                const signupModal = document.createElement('div');
+                signupModal.id = 'signup-modal';
+                signupModal.onclick = (e) => {
+                    if (e.target.id === 'signup-modal') signupModal.remove();
+                };
+                
+                signupModal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(24px);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;';
+                
+                signupModal.innerHTML = `
+                    <div onclick="event.stopImmediatePropagation()" class="bg-[#11101b] border border-white/10 rounded-3xl w-full max-w-md">
+                        <div class="px-8 pt-7 pb-6">
+                            <div class="flex justify-between mb-5">
+                                <div class="font-semibold text-2xl">Create your account</div>
+                                <button onclick="document.getElementById('signup-modal').remove()" class="text-3xl leading-none text-white/60 hover:text-white">&times;</button>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="text-xs tracking-wider mb-1.5 text-white/70">FULL NAME</div>
+                                    <input type="text" value="Elena Voss" class="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm rounded-2xl focus:outline-none focus:border-white/30">
+                                </div>
+                                
+                                <div>
+                                    <div class="text-xs tracking-wider mb-1.5 text-white/70">EMAIL</div>
+                                    <input type="text" value="elena.voss@studio.co" class="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm rounded-2xl focus:outline-none focus:border-white/30">
+                                </div>
+                                
+                                <div>
+                                    <div class="text-xs tracking-wider mb-1.5 text-white/70">PASSWORD</div>
+                                    <input type="password" value="••••••••" class="w-full bg-white/5 border border-white/10 px-4 py-3 text-sm rounded-2xl focus:outline-none focus:border-white/30">
+                                </div>
+                            </div>
+                            
+                            <button onclick="createAccount(this)" class="mt-7 w-full bg-gradient-to-r from-[#c0a0ff] to-[#7b68ee] text-white py-[15px] text-sm font-semibold rounded-3xl">Create account</button>
+                            
+                            <div class="text-center mt-6 text-xs">
+                                <span class="text-white/50">Already have an account?</span> 
+                                <span onclick="switchBackToLogin(this)" class="text-[#c0a0ff] cursor-pointer font-medium">Sign in</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(signupModal);
+            }, 300);
+        }
+        
+        function createAccount(element) {
+            const parentModal = element.closest('#signup-modal');
+            if (parentModal) parentModal.remove();
+            
+            setTimeout(() => {
+                const toast = document.createElement('div');
+                toast.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translate(-50%,0);background:#11101b;border:1px solid rgba(192,160,255,0.3);padding:13px 26px;border-radius:3rem;z-index:9999;';
+                toast.innerHTML = `<div><span class="font-medium text-sm">Account created.</span> <span class="text-xs text-white/60">Welcome to Aether.</span></div>`;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.transition = 'all .3s ease';
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.parentNode.removeChild(toast), 300);
+                }, 2100);
+            }, 650);
+        }
+        
+        function switchBackToLogin(element) {
+            const modal = element.closest('#signup-modal');
+            if (modal) modal.remove();
+            
+            setTimeout(() => {
+                const loginModal = document.getElementById('login-modal');
+                loginModal.style.display = 'flex';
+                loginModal.classList.remove('hidden');
+            }, 250);
+        }
+        
+        // Keyboard escape for modals
+        function initKeyboardShortcuts() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const bookingModal = document.getElementById('booking-modal');
+                    const loginModal = document.getElementById('login-modal');
+                    
+                    if (!bookingModal.classList.contains('hidden') && bookingModal.style.display !== 'none') {
+                        bookingModal.style.display = 'none';
+                        bookingModal.classList.add('hidden');
+                    } else if (!loginModal.classList.contains('hidden') && loginModal.style.display !== 'none') {
+                        loginModal.style.display = 'none';
+                        loginModal.classList.add('hidden');
+                    } else {
+                        // close signup modal if any
+                        const signup = document.getElementById('signup-modal');
+                        if (signup) signup.remove();
+                    }
+                }
+                
+                if (e.key === "/" && document.activeElement.tagName === "BODY") {
+                    e.preventDefault();
+                    document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            // Bonus: Pressing "b" opens booking
+            document.addEventListener('keypress', function(e) {
+                if (e.key.toLowerCase() === 'b' && document.activeElement.tagName === "BODY") {
+                    showBookingModal();
+                }
+            });
+        }
+        
+        // Additional subtle background motion on the whole site (aurora style)
+        function initGlobalBackgroundEffects() {
+            const body = document.body;
+            
+            // Gentle moving gradient overlay on scroll
+            let lastY = window.scrollY;
+            
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                const diff = scrollY - lastY;
+                
+                if (Math.abs(diff) > 2) {
+                    body.style.backgroundPosition = `${scrollY * 0.008}px ${scrollY * 0.005}px`;
+                }
+                
+                lastY = scrollY;
+            }, { passive: true });
+            
+            // Add subtle grain animation to body
+            const style = document.createElement('style');
+            style.innerHTML = `
+                body::after {
+                    content: '';
+                    position: fixed;
+                    inset: 0;
+                    background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27300%27 height=%27300%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.8%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27300%27 height=%27300%27 filter=%27url(%23n)%27 opacity=%270.035%27/%3E%3C/svg%27');
+                    background-size: 260px;
+                    pointer-events: none;
+                    z-index: 1;
+                    mix-blend-mode: overlay;
+                    animation: grain-move 9s steps(6) infinite;
+                }
+                
+                @keyframes grain-move {
+                    0% { background-position: 0 0; }
+                    100% { background-position: 260px 260px; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Initialize everything
+        function initializeSite() {
+            initializeTailwind();
+            
+            // Hero particles
+            createHeroParticles();
+            
+            // Scroll animations
+            initScrollAnimations();
+            
+            // Navbar interactions
+            initNavbar();
+            
+            // Global effects
+            initGlobalBackgroundEffects();
+            
+            // Keyboard controls
+            initKeyboardShortcuts();
+            
+            // Make sure all destination cards have good reveal timing
+            const allReveals = document.querySelectorAll('.reveal');
+            allReveals.forEach((el, i) => {
+                el.style.transitionDelay = (i * 55) + 'ms';
+            });
+            
+            // Bonus: subtle hover effect on journey cards for extra polish
+            const journeyCards = document.querySelectorAll('.journey-card');
+            journeyCards.forEach(card => {
+                card.addEventListener('mousemove', function(e) {
+                    const rect = card.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    
+                    card.style.background = `linear-gradient(145deg, #11101b, #11101b)`;
+                    card.style.boxShadow = `0 0 0 1px rgba(255,255,255,0.06), ${x * 0.1}px ${y * 0.1}px 25px rgba(192, 160, 255, 0.06)`;
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.boxShadow = '';
+                });
+            });
+            
+            // Initial scroll reveal trigger for hero elements
+            setTimeout(() => {
+                const heroContent = document.querySelector('.min-h-screen > div');
+                if (heroContent) {
+                    heroContent.style.transition = 'all 1.1s cubic-bezier(0.23, 1, 0.32, 1)';
+                }
+            }, 150);
+            
+            // Easter egg: pressing "a" adds aurora accent
+            let auroraCount = 0;
+            document.addEventListener('keypress', function(ev) {
+                if (ev.key.toLowerCase() === 'a') {
+                    auroraCount++;
+                    const hero = document.querySelector('.hero-bg');
+                    if (hero && auroraCount < 4) {
+                        hero.style.transitionDuration = '600ms';
+                        hero.style.background = `radial-gradient(circle at ${Math.random() * 100}% ${Math.random() * 100}%, rgba(192, 160, 255, 0.2) 0%, transparent 50%), radial-gradient(circle at ${Math.random() * 100}% ${Math.random() * 100}%, rgba(120, 180, 255, 0.15) 0%, transparent 55%), linear-gradient(#0a0814, #0f0c1f)`;
+                        
+                        setTimeout(() => {
+                            if (hero) hero.style.background = `radial-gradient(circle at 30% 20%, rgba(192, 160, 255, 0.12) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(120, 180, 255, 0.1) 0%, transparent 55%), linear-gradient(#0a0814, #0f0c1f)`;
+                        }, 2000);
+                    }
+                }
+            });
+            
+            // Mark the site as ready
+            console.log('%c[AETHER] Premium travel site initialized following style guide.', 'color:#574f7a');
+        }
+        
+        // Boot
+        window.onload = function() {
+            initializeSite();
+            
+            // Optional: auto-scroll hint after some time
+            setTimeout(() => {
+                const scrollHint = document.querySelector('.absolute.bottom-12');
+                if (scrollHint && window.scrollY < 100) {
+                    scrollHint.style.transition = 'opacity .6s ease';
+                }
+            }, 7000);
+        }
+        
+        // Expose a few functions for future debugging / extensibility
+        window.AETHER = {
+            openBooking: () => document.getElementById('booking-modal').style.display = 'flex',
+            showDestinations: () => document.getElementById('destinations').scrollIntoView({behavior:'smooth'})
+        };
+    </script>
+</body>
+</html>
